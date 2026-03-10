@@ -1,1 +1,1 @@
-ls -p -m -ut
+ls -p -ut | tr '\n' ',' | sed 's/,$//
