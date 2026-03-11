@@ -1,2 +1,2 @@
 #!/bin/bash
-echo "Jamale Fu"
+echo "Dartez"
