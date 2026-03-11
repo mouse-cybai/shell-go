@@ -1,1 +1,0 @@
-find . -type f -name "*.sh" -printf "%f\n" | rev | cut -c 4- | rev | sort -r
