@@ -1,7 +1,7 @@
 #!/bin/bash
-echo "Barbara Benson"
-echo "170320"
+echo "Annabel Church"
+echo "188901"
 echo "Blue Honda"
-echo "Jeremy Bearimy"
 echo "Joe Corntassel"
-echo "John Doe"
+echo "Erika Graon"
+echo "Hellen Milsh"
