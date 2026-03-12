@@ -10,7 +10,7 @@ func PrintNbr(n int) {
 
 	if n < 0 {
 		z01.PrintRune('-')
-		// Handle the smallest int manually if needed, 
+		// Handle the smallest int manually if needed,
 		// or use recursion to avoid overflow
 	}
 
