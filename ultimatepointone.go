@@ -1,5 +1,5 @@
 package piscine
 
-func ultimatepointone(n ***int) {
+func Ultimatepointone(n ***int) {
 	***n = 1
 }
