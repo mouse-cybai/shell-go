@@ -1,6 +1,6 @@
 package piscine
 
-func UltimateDivMode(a *int, b *int) {
+func UltimateDivMod(a *int, b *int) {
 	tempA := *a
 	tempB := *b
 
