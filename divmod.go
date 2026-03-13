@@ -1,7 +1,7 @@
 package piscine
 
-func DivMod(a int, b int, div *int, mode *int) {
+func DivMod(a int, b int, div *int, mod *int) {
 	*div = a / b
-	*mode = a % b
+	*mod = a % b
 
 }
