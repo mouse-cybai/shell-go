@@ -15,19 +15,19 @@ func QuadC(x, y int) {
 				} else {
 					z01.PrintRune('B')
 				}
-			// 2. Handle BOTTOM row
+				// 2. Handle BOTTOM row
 			} else if row == y {
 				if col == 1 || col == x {
 					z01.PrintRune('C')
 				} else {
 					z01.PrintRune('B')
 				}
-			// 3. Handle MIDDLE rows
+				// 3. Handle MIDDLE rows
 			} else {
 				if col == 1 || col == x {
 					z01.PrintRune('B')
 				} else {
-					z01.PrintRune(' ' )
+					z01.PrintRune(' ')
 				}
 			}
 		}

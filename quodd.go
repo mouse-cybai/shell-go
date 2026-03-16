@@ -13,13 +13,13 @@ func QuadD(x, y int) {
 				z01.PrintRune('A')
 			} else if col == x && (row == 1 || row == y) {
 				z01.PrintRune('C')
-			// 2. Identify Horizontal Edges
+				// 2. Identify Horizontal Edges
 			} else if row == 1 || row == y {
 				z01.PrintRune('B')
-			// 3. Identify Vertical Edges
+				// 3. Identify Vertical Edges
 			} else if col == 1 || col == x {
 				z01.PrintRune('B')
-			// 4. Middle Space
+				// 4. Middle Space
 			} else {
 				z01.PrintRune(' ')
 			}
