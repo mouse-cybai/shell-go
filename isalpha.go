@@ -1,14 +1,11 @@
 package piscine
 
 func IsAlpha(s string) bool {
-	runes := []rune(s)
-
-	for _, r := range runes {
-		// ONLY check for lowercase and uppercase letters
-		if !((r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z')) {
+	for _, r := range s {
+		// Accept Lowercase OR Uppercase OR Digits
+		if !((r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9')) {
 			return false
 		}
 	}
-
 	return true
 }
