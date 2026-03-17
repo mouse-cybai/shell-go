@@ -1,6 +1,6 @@
 package piscine
 
-import "://github.com" // Standard 01-edu print function
+import "github.com/01-edu/z01" // Standard 01-edu print function
 
 func EightQueens() {
 	// table stores the row position (1-8) for each of the 8 columns
