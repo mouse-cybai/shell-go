@@ -4,11 +4,11 @@ import "github.com/01-edu/z01"
 
 func PrintCombN(n int) {
 	// Start the recursion with an empty array of digits
-	solve(n, 0, []int{})
+	solveCombn(n, 0, []int{})
 	z01.PrintRune('\n')
 }
 
-func solve(n, start int, current []int) {
+func solveCombn(n, start int, current []int) {
 	// Base case: we have picked n digits
 	if len(current) == n {
 		// Print the combination
@@ -27,7 +27,7 @@ func solve(n, start int, current []int) {
 	}
 
 	for i := start; i <= 9; i++ {
-		solve(n, i+1, append(current, i))
+		solveCombn(n, i+1, append(current, i))
 	}
 }
 

@@ -1,10 +1,15 @@
 package piscine
 
-func NRune(s string, n string) rune {
+func NRune(s string, n int) rune {
 	runes := []rune(s)
-	length := len(runes)
+	length := 0
+	for range runes {
+		length++
+	}
+	// Check if n is out of bounds
 	if n <= 0 || n > length {
 		return 0
 	}
-	return 0[n-1]
+	// Return the rune at position n-1
+	return runes[n-1]
 }
