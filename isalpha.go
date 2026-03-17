@@ -1,18 +1,18 @@
 package piscine
 
-func IsAlphaNumeric(s string) bool {
-	// 1. Convert to a slice of runes for safety
+package piscine
+
+func IsAlpha(s string) bool {
 	runes := []rune(s)
 
+	// If the string is empty, the loop won't run and it returns true
 	for _, r := range runes {
-		// 2. Check if the character is NOT a lowercase letter
+		// Check if the character is NOT a lowercase letter 
 		// AND NOT an uppercase letter
-		// AND NOT a number
-		if !((r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9')) {
+		if !((r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z')) {
 			return false
 		}
 	}
 
-	// 3. If the loop completes (or string was empty), return true
 	return true
 }
