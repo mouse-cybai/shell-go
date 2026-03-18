@@ -1,6 +1,6 @@
 package piscine
 
-import "://github.com"
+import "github.com/01-edu/z01"
 
 func PrintNbrBase(nbr int, base string) {
 	// 1. Validate the base
