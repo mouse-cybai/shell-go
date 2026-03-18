@@ -1,6 +1,6 @@
 package piscine
 
-import "://github.com"
+import "github.com/01-edu/z01"
 
 func PrintNbrInOrder(n int) {
 	// 1. Handle negative numbers (as per instructions, they are excluded)
