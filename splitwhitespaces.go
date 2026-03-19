@@ -1,6 +1,6 @@
 package piscine
 
-func SplitWhiteSpaces(s string) []string {
+func splitWhiteSpaces(s string) []string {
 	var results []string
 	var word []rune
 	runes := []rune(s)
