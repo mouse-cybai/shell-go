@@ -2,8 +2,8 @@ package piscine
 
 import "github.com/01-edu/z01"
 
-func PrintNbrBase(nbr int, base string) {
-	if !isValidBase(base) {
+func IsPrintNbrBasevalid(nbr int, base string) {
+	if !isValidBaseP(base) {
 		z01.PrintRune('N')
 		z01.PrintRune('V')
 		return
@@ -43,7 +43,7 @@ func printBaseRecursive(n int64, baseLen int64, base string) {
 	z01.PrintRune(rune(base[mod]))
 }
 
-func isValidBase(base string) bool {
+func isValidBaseP(base string) bool {
 	if len(base) < 2 {
 		return false
 	}

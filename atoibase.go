@@ -1,8 +1,8 @@
 package piscine
 
-func AtoiBase(s string, base string) int {
+func IsAtoiBaseValid(s string, base string) int {
 	// 1. Validate the base using the same rules as PrintNbrBase
-	if !isValidBase(base) {
+	if !isValidBaseA(base) {
 		return 0
 	}
 
@@ -32,7 +32,7 @@ func AtoiBase(s string, base string) int {
 	return result
 }
 
-func isValidBase(base string) bool {
+func isValidBaseA(base string) bool {
 	if len(base) < 2 {
 		return false
 	}
