@@ -5,11 +5,11 @@ func AppendRange(min, max int) []int {
 	if min >= max {
 		return nil
 	}
-	//inicialize an empty slice
+	// inicialize an empty slice
 	var results []int
-	//include all within range in the loop
+	// include all within range in the loop
 	for i := min; i < max; i++ {
-		//add each to the slice
+		// add each to the slice
 		results = append(results, i)
 	}
 	return results
