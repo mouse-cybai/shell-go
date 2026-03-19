@@ -22,8 +22,3 @@ func Split(s, sep string) []string {
 	results = append(results, s[start:])
 	return results
 }
-
-/*
-Write a function that receives a string and a separator and returns a slice of strings that results of splitting the string s by the separator sep.
-
-*/
