@@ -1,9 +1,9 @@
 package piscine
 
-func ConcatParams (arg []string) string {
-	result := " "
+func ConcatParams (arg[]string) string {
+	result := ""
 	// add the current word
-	for i:=0; i < len(arg); i++ {
+	for  i:=0; i < len(arg); i++ {
 		result += arg[i]
 	// new line
 		if i < len(arg)-1{
