@@ -10,7 +10,7 @@ func Split(s, sep string) []string {
 	start := 0
 	// loop string
 	for i := 0; i <= n-m; {
-		//window has operator
+		// window has operator
 		if s[i:i+m] == sep {
 			results = append(results, s[start:i])
 			start = i + m

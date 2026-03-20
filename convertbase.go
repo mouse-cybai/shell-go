@@ -1,7 +1,7 @@
 package piscine
 
-//  isValid checks (length >= 2, no duplicates, no +/-)
-func isValid (base string) bool {
+// isValid checks (length >= 2, no duplicates, no +/-)
+func isValid(base string) bool {
 	bLen := 0
 	for range base {
 		bLen++
@@ -73,5 +73,4 @@ func ConvertBase(nbr, baseFrom, baseTo string) string {
 	}
 
 	return string(res)
-	
 }
