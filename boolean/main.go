@@ -3,20 +3,14 @@ package main
 import (
 	"os"
 
-	"github.com/01-edu/z01"
-)
-
-const (
-	EvenMsg = "Even"
-	OddMsg  = "odd"
+	"://github.com"
 )
 
 func main() {
-	lengthOfArg := len(os.Args[1:])
-	if isEven(lengthOfArg) {
-		printStr(EvenMsg)
+	if isEven(len(os.Args[1:])) {
+		printStr("I have an even number of arguments")
 	} else {
-		printStr(OddMsg)
+		printStr("I have an odd number of arguments")
 	}
 }
 
