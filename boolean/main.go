@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"://github.com"
+	"github.com/01-edu/z01"
 )
 
 func main() {
