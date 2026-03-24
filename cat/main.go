@@ -8,25 +8,27 @@ import (
 func main() {
 	args := os.Args[1:]
 
-	// If no arguments, copy stdin to stdout (behaving like 'cat' with no files)
+	// Handle stdin if no args
 	if len(args) == 0 {
 		io.Copy(os.Stdout, os.Stdin)
 		return
 	}
 
-	// Loop through each file argument
+	errFound := false
 	for _, arg := range args {
 		file, err := os.Open(arg)
 		if err != nil {
-			// Write the error message exactly as required
+			// Write the error message exactly
 			os.Stdout.WriteString("ERROR: " + err.Error() + "\n")
-			// We don't use os.Exit here to avoid the "banned-call" error.
-			// The program will naturally finish after the loop.
+			errFound = true
 			continue
 		}
-
-		// Copy file content to stdout
 		io.Copy(os.Stdout, file)
 		file.Close()
+	}
+
+	// If any file failed, we must exit with 1
+	if errFound {
+		os.Exit(1) 
 	}
 }
