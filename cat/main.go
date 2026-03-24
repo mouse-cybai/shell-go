@@ -6,26 +6,17 @@ import (
 )
 
 func main() {
-	args := os.Args[1:]
-
-	if len(args) == 0 {
+	if len(os.Args) == 1 {
 		io.Copy(os.Stdout, os.Stdin)
 		return
 	}
-
-	errFound := false
-	for _, arg := range args {
-		file, err := os.Open(arg)
+	for i := 1; i < len(os.Args); i++ {
+		file, err := os.Open(os.Args[i])
 		if err != nil {
-			os.Stdout.WriteString("ERROR: " + err.Error() + "\n")
-			errFound = true
-			continue
+			os.Stderr.WriteString("ERROR: " + err.Error() + "\n")
+			os.Exit(1)
 		}
 		io.Copy(os.Stdout, file)
 		file.Close()
-	}
-
-	if errFound {
-		os.Exit(1)
 	}
 }
