@@ -16,7 +16,7 @@ func main() {
 	if err != nil {
 		return // Stop if we can't open it
 	}
-    
+
 	// 3. Clean up: Tell the computer to close the file when we are done
 	defer file.Close()
 
