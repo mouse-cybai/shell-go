@@ -1,6 +1,6 @@
 package main
 
-import "://github.com"
+import "github.com/01-edu/z01"
 
 // Define struct make known the 'point' to the function
 type point struct {
