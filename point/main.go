@@ -12,6 +12,7 @@ func setPoint(ptr *point) {
 	ptr.x = 42
 	ptr.y = 21
 }
+
 func putInt(n int) {
 	if n > 9 {
 		putInt(n / 10)
