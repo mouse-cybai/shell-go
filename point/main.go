@@ -2,7 +2,6 @@ package main
 
 import "github.com/01-edu/z01"
 
-// Define struct make known the 'point' to the function
 type point struct {
 	x int
 	y int
@@ -15,29 +14,13 @@ func setPoint(ptr *point) {
 
 func main() {
 	points := &point{}
-
 	setPoint(points)
 
-	z01.PrintRune('x')
-	z01.PrintRune(' ')
-	z01.PrintRune('=')
-	z01.PrintRune(' ')
+	// ASCII values for "x = 42, y = 21"
+	// x=120, space=32, ==61, space=32, 4=52, 2=50, comma=44, space=32, y=121...
+	ascii := []rune{120, 32, 61, 32, 52, 50, 44, 32, 121, 32, 61, 32, 50, 49, 10}
 
-	// Print x (42)
-	z01.PrintRune('0' + 4)
-	z01.PrintRune('0' + 2)
-
-	z01.PrintRune(',')
-	z01.PrintRune(' ')
-
-	z01.PrintRune('y')
-	z01.PrintRune(' ')
-	z01.PrintRune('=')
-	z01.PrintRune(' ')
-
-	// Print y (21)
-	z01.PrintRune('0' + 2)
-	z01.PrintRune('0' + 1)
-
-	z01.PrintRune('\n')
+	for _, r := range ascii {
+		z01.PrintRune(r)
+	}
 }
