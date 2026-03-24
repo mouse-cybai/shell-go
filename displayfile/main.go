@@ -1,25 +1,32 @@
 package main
 
 import (
+	"fmt"
 	"io"
 	"os"
 )
 
 func main() {
-	// 1. Safety Check: Did the user actually provide a filename?
-	if len(os.Args) < 2 {
-		return // Stop if no file was named
+	args := os.Args[1:]
+
+	if len(args) == 0 {
+		fmt.Println("File name missing")
+		return
+	} else if len(args) > 1 {
+		fmt.Println("Too many arguments")
+		return
 	}
 
-	// 2. Open the file and check for errors (like if the file doesn't exist)
-	file, err := os.Open(os.Args[1])
+	fileName := args[0]
+	file, err := os.Open(fileName)
 	if err != nil {
-		return // Stop if we can't open it
+		fmt.Println("Cannot read file")
+		return
 	}
-
-	// 3. Clean up: Tell the computer to close the file when we are done
 	defer file.Close()
 
-	// 4. The "Bridge": Copy the file content to the screen
-	io.Copy(os.Stdout, file)
+	_, err = io.Copy(os.Stdout, file)
+	if err != nil {
+		fmt.Println("Error reading file")
+	}
 }
