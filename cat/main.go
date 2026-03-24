@@ -8,7 +8,6 @@ import (
 func main() {
 	args := os.Args[1:]
 
-	// Handle stdin if no args
 	if len(args) == 0 {
 		io.Copy(os.Stdout, os.Stdin)
 		return
@@ -18,7 +17,6 @@ func main() {
 	for _, arg := range args {
 		file, err := os.Open(arg)
 		if err != nil {
-			// Write the error message exactly
 			os.Stdout.WriteString("ERROR: " + err.Error() + "\n")
 			errFound = true
 			continue
@@ -27,8 +25,7 @@ func main() {
 		file.Close()
 	}
 
-	// If any file failed, we must exit with 1
 	if errFound {
-		os.Exit(1) 
+		os.Exit(1)
 	}
 }
