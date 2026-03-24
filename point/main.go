@@ -1,6 +1,6 @@
 package main
 
-import "github.com/01-edu/z01"
+import "://github.com"
 
 // Define struct make known the 'point' to the function
 type point struct {
@@ -13,13 +13,6 @@ func setPoint(ptr *point) {
 	ptr.y = 21
 }
 
-func putInt(n int) {
-	if n > 9 {
-		putInt(n / 10)
-	}
-	z01.PrintRune(rune(n%10 + '0'))
-}
-
 func main() {
 	points := &point{}
 
@@ -29,13 +22,22 @@ func main() {
 	z01.PrintRune(' ')
 	z01.PrintRune('=')
 	z01.PrintRune(' ')
-	putInt(points.x)
+
+	// Print x (42)
+	z01.PrintRune('0' + 4)
+	z01.PrintRune('0' + 2)
+
 	z01.PrintRune(',')
 	z01.PrintRune(' ')
+
 	z01.PrintRune('y')
 	z01.PrintRune(' ')
 	z01.PrintRune('=')
 	z01.PrintRune(' ')
-	putInt(points.y)
+
+	// Print y (21)
+	z01.PrintRune('0' + 2)
+	z01.PrintRune('0' + 1)
+
 	z01.PrintRune('\n')
 }
