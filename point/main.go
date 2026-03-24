@@ -2,7 +2,7 @@ package main
 
 import "fmt"
 
-//Define struct make known the 'point' to the function
+// Define struct make known the 'point' to the function
 type point struct {
 	x int
 	y int
@@ -12,12 +12,11 @@ func setPoint(ptr *point) {
 	ptr.x = 42
 	ptr.y = 21
 }
- 
+
 func main() {
 	points := &point{}
 
 	setPoint(points)
 
-	fmt.Printf("x = %d, y = %d\n",points.x, points.y)
+	fmt.Printf("x = %d, y = %d\n", points.x, points.y)
 }
-
