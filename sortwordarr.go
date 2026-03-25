@@ -9,4 +9,3 @@ func SortWordArr(a []string) {
 		}
 	}
 }
-EOF
