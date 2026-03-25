@@ -8,14 +8,14 @@ func ShoppingSummaryCounter(str string) map[string]int {
 		if str[i] != ' ' {
 			word += string(str[i])
 		} else {
-			// Only add to map if the word is NOT empty
+			// If we hit a space and 'word' isn't empty, it's a valid item
 			if word != "" {
 				summary[word]++
 				word = ""
 			}
 		}
 	}
-	// Add the last word if the string doesn't end with a space
+	// Important: Handle the very last word after the loop ends
 	if word != "" {
 		summary[word]++
 	}
