@@ -1,10 +1,7 @@
 package piscine
 
 func DescendAppendRange(max, min int) []int {
-	var res []int
-	if max <= min {
-		return res
-	}
+	res := []int{} // Initialize as an empty slice to avoid nil
 	for i := max; i > min; i-- {
 		res = append(res, i)
 	}
