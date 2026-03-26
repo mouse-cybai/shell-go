@@ -11,12 +11,13 @@ func LoafOfBread(str string) string {
 		return "Invalid Output\n"
 	}
 	res := ""
-	for i := 0; i < len(clean); i++ {
-		if i != 0 && i%6 == 5 {
-			continue
+	for i := 0; i < len(clean); i += 6 {
+		for j := 0; j < 5; j++ {
+			if i+j < len(clean) {
+				res += string(clean[i+j])
+			}
 		}
-		res += string(clean[i])
-		if len(res) > 0 && (len(res)+1)%6 == 0 && i+2 < len(clean) {
+		if i+6 < len(clean) {
 			res += " "
 		}
 	}
