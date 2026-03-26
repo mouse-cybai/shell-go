@@ -1,27 +1,32 @@
 package piscine
 
 func LoafOfBread(str string) string {
-	var clean []rune
-	for _, r := range str {
-		if r != ' ' {
-			clean = append(clean, r)
-		}
+	if str == "" {
+		return "\n"
 	}
-	if len(clean) < 5 {
-		return "Invalid Output\n"
+	if len(str) < 5 {
+		return "Invalid Output"
 	}
-	res := ""
-	for i := 0; i < len(clean); i++ {
-		if (i+1)%6 == 0 {
+	result := make([]byte, 0, len(str)+len(str)/5)
+	j := 0
+	for i := 0; i < len(str); i++ {
+		if j < 5 && rune(str[i]) == ' ' {
 			continue
 		}
-		res += string(clean[i])
-		if len(res)%6 == 5 && i+1 < len(clean) {
-			res += " "
+		if j == 5 {
+			if i != len(str)-1 && str[i+1] == ' ' {
+				continue
+			}
+			if i == len(str)-1 {
+				break
+			}
+			result = append(result, ' ')
+			j = 0
+			continue
 		}
+		result = append(result, str[i])
+		j++
 	}
-	for len(res) > 0 && res[len(res)-1] == ' ' {
-		res = res[:len(res)-1]
-	}
-	return res + "\n"
+	result = append(result, '\n')
+	return string(result)
 }
