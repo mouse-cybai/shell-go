@@ -1,32 +1,52 @@
 package piscine
 
 func LoafOfBread(str string) string {
-	if str == "" {
-		return "\n"
+	// First, remove all spaces from the original string
+	cleanStr := ""
+	for _, char := range str {
+		if char != ' ' {
+			cleanStr += string(char)
+		}
 	}
-	if len(str) < 5 {
-		return "Invalid Output"
+
+	// Check if the cleaned string is too short
+	if len(cleanStr) < 5 {
+		return "Invalid Output\n"
 	}
-	result := make([]byte, 0, len(str)+len(str)/5)
-	j := 0
-	for i := 0; i < len(str); i++ {
-		if j < 5 && rune(str[i]) == ' ' {
+
+	res := ""
+	count := 0
+	for i := 0; i < len(cleanStr); i++ {
+		// Every 6th character is "skipped" (ignored)
+		if (i+1)%6 == 0 {
 			continue
 		}
-		if j == 5 {
-			if i != len(str)-1 && str[i+1] == ' ' {
-				continue
+		res += string(cleanStr[i])
+		count++
+		
+		// Add a space after every 5 characters collected, 
+		// but not if we are at the very end of the string
+		if count == 5 && i < len(cleanStr)-1 {
+			// Only add space if there are actually more characters left to process
+			// that aren't just the skipped ones
+			remainingChars := false
+			for j := i + 1; j < len(cleanStr); j++ {
+				if (j+1)%6 != 0 {
+					remainingChars = true
+					break
+				}
 			}
-			if i == len(str)-1 {
-				break
+			if remainingChars {
+				res += " "
+				count = 0
 			}
-			result = append(result, ' ')
-			j = 0
-			continue
 		}
-		result = append(result, str[i])
-		j++
 	}
-	result = append(result, '\n')
-	return string(result)
+	
+	// Trim any trailing space before adding the newline
+	for len(res) > 0 && res[len(res)-1] == ' ' {
+		res = res[:len(res)-1]
+	}
+
+	return res + "\n"
 }
