@@ -7,34 +7,26 @@ func LoafOfBread(str string) string {
 			temp += string(char)
 		}
 	}
-
 	if len(temp) < 5 {
 		return "Invalid Output\n"
 	}
-
 	final := ""
-	count := 0
 	for i := 0; i < len(temp); i++ {
-		if count < 5 {
-			final += string(temp[i])
-			count++
+		// If we are at a position that should be skipped (every 6th char)
+		if (i+1)%6 == 0 {
+			continue
 		}
-
-		// If we just hit 5 characters, we MUST skip the next one
-		if count == 5 {
-			i++ // This is the "Skip"
-			count = 0
-			// Add a space only if there is at least one more valid char after the skip
-			if i+1 < len(temp) {
+		final += string(temp[i])
+		// Add a space after we've collected 5 chars, but ONLY if more are coming
+		if len(final)%6 == 5 && i+1 < len(temp) {
+			// Only add space if the NEXT char isn't the last one (and it's not a skip)
+			if i+2 < len(temp) {
 				final += " "
 			}
 		}
 	}
-
-	// Trim trailing space
 	for len(final) > 0 && final[len(final)-1] == ' ' {
 		final = final[:len(final)-1]
 	}
-
 	return final + "\n"
 }
