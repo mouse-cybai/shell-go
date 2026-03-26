@@ -1,40 +1,39 @@
 package piscine
 
 func LoafOfBread(str string) string {
-	temp := ""
+	// 1. Remove all spaces to get the 'bread' content
+	var clean []rune
 	for _, r := range str {
 		if r != ' ' {
-			temp += string(r)
+			clean = append(clean, r)
 		}
 	}
-	if len(temp) < 5 {
+
+	// 2. Initial length check
+	if len(clean) < 5 {
 		return "Invalid Output\n"
 	}
 
-	res := ""
-	count := 0
-	skipNext := false
-
-	for _, r := range str {
-		if skipNext {
-			skipNext = false
-			if len(res) > 0 && res[len(res)-1] != ' ' {
-				res += " "
+	// 3. Process the cleaned slice: Take 5, Skip 1
+	var result string
+	for i := 0; i < len(clean); i += 6 {
+		// Take up to 5 characters
+		for j := 0; j < 5; j++ {
+			if i+j < len(clean) {
+				result += string(clean[i+j])
 			}
-			continue
 		}
-		if r != ' ' {
-			res += string(r)
-			count++
-			if count == 5 {
-				count = 0
-				skipNext = true
-			}
+		// Add space if there's more 'bread' after the current chunk + skipped char
+		if i+6 < len(clean) {
+			result += " "
 		}
 	}
 
-	for len(res) > 0 && res[len(res)-1] == ' ' {
-		res = res[:len(res)-1]
+	// 4. Final formatting
+	// Trim any trailing space that might have been added
+	for len(result) > 0 && result[len(result)-1] == ' ' {
+		result = result[:len(result)-1]
 	}
-	return res + "\n"
+
+	return result + "\n"
 }
