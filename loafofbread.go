@@ -2,31 +2,39 @@ package piscine
 
 func LoafOfBread(str string) string {
 	temp := ""
-	for _, char := range str {
-		if char != ' ' {
-			temp += string(char)
+	for _, r := range str {
+		if r != ' ' {
+			temp += string(r)
 		}
 	}
 	if len(temp) < 5 {
 		return "Invalid Output\n"
 	}
-	final := ""
-	for i := 0; i < len(temp); i++ {
-		// If we are at a position that should be skipped (every 6th char)
-		if (i+1)%6 == 0 {
+
+	res := ""
+	count := 0
+	skipNext := false
+
+	for _, r := range str {
+		if skipNext {
+			skipNext = false
+			if len(res) > 0 && res[len(res)-1] != ' ' {
+				res += " "
+			}
 			continue
 		}
-		final += string(temp[i])
-		// Add a space after we've collected 5 chars, but ONLY if more are coming
-		if len(final)%6 == 5 && i+1 < len(temp) {
-			// Only add space if the NEXT char isn't the last one (and it's not a skip)
-			if i+2 < len(temp) {
-				final += " "
+		if r != ' ' {
+			res += string(r)
+			count++
+			if count == 5 {
+				count = 0
+				skipNext = true
 			}
 		}
 	}
-	for len(final) > 0 && final[len(final)-1] == ' ' {
-		final = final[:len(final)-1]
+
+	for len(res) > 0 && res[len(res)-1] == ' ' {
+		res = res[:len(res)-1]
 	}
-	return final + "\n"
+	return res + "\n"
 }
