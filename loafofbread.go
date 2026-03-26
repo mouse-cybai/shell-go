@@ -1,7 +1,6 @@
 package piscine
 
 func LoafOfBread(str string) string {
-	res := ""
 	temp := ""
 	for _, char := range str {
 		if char != ' ' {
@@ -20,15 +19,16 @@ func LoafOfBread(str string) string {
 			final += string(temp[i])
 			count++
 		} else {
-			// Skip this character (the 6th one)
+			// Skip this character and reset counter
 			count = 0
+			// Add space only if there are more characters after this skipped one
 			if i+1 < len(temp) {
 				final += " "
 			}
 		}
 	}
 
-	// Remove trailing space if it exists
+	// Trim trailing space
 	for len(final) > 0 && final[len(final)-1] == ' ' {
 		final = final[:len(final)-1]
 	}
