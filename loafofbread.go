@@ -12,7 +12,7 @@ func LoafOfBread(str string) string {
 	}
 	res := ""
 	for i := 0; i < len(clean); i++ {
-		if (i+1)%6 == 0 {
+		if i%6 == 0 {
 			continue
 		}
 		res += string(clean[i])
