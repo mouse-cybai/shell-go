@@ -34,8 +34,12 @@ func LoafOfBread(str string) string {
 		letterCount++
 
 		if letterCount == 5 {
-			result += " "
+			result += ""
+
 			letterCount++
+
+			letterCount = 0
+
 			skipNext = true
 		}
 	}
@@ -46,3 +50,4 @@ func LoafOfBread(str string) string {
 
 	return result + "\n"
 }
+
