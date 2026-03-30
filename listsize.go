@@ -1,6 +1,6 @@
 package piscine
 
-func Listsize(l *List) int {
+func ListSize(l *List) int {
 	count := 0
 	it := l.Head
 	for it != nil {
