@@ -1,6 +1,6 @@
 package piscine
 
-func BtreeMin(root *TreeNode) *TreeNode {
+func BTreeMin(root *TreeNode) *TreeNode {
 	if root == nil {
 		return nil
 	}
