@@ -1,6 +1,6 @@
 package piscine
 
-func BTreeIsBinary(root *TreeNode) Bool {
+func BTreeIsBinary(root *TreeNode) bool {
 	if root == nil {
 		return true
 	}
@@ -17,7 +17,7 @@ func BTreeIsBinary(root *TreeNode) Bool {
 	return BTreeIsBinary(root.Left) && BTreeIsBinary(root.Right)
 }
 
-func isAllSmaller(root *TreeNode, val strin) bool {
+func isAllSmaller(root *TreeNode, val string) bool {
 	if root == nil {
 		return true
 	}
