@@ -16,7 +16,7 @@ func ListSort(l *NodeI) *NodeI {
 		current := l
 		for current.Next != nil {
 			if current.Data > current.Next.Data {
-				current.Data, current.Next.Data = current
+				current.Data, current.Next.Data = current.Next.Data, current.Data
 				swapped = true
 			}
 			current = current.Next
