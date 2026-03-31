@@ -8,12 +8,12 @@ func SortedListMerge(n1 *NodeI, n2 *NodeI) *NodeI {
 		return n1
 	}
 
-	current := n2
-	for current != nil {
-		nextToProcess := current.Next
-		n1 = SortListInsert(n1, current.Data)
-		current = nextToProcess
+	if n1.Data <= n2.Data {
+		n1.Next = SortedListMerge(n1.Next, n2)
+		return n1
+	} else {
+		n2.Next = SortedListMerge(n1, n2.Next)
+		return n2
 	}
-	return n1
 
 }
