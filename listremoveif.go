@@ -20,10 +20,10 @@ func ListRemoveIf(l *List, data_ref interface{}) {
 		return
 	}
 
-	current := l.Head
+	Current := l.Head
 	for current.Next != nil {
 		if current.Next.Data == data_ref {
-			Current.Next = Current.Next.Next
+				current.Next = current.Next.Next
 		} else {
 			current = current.Next
 		}
