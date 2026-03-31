@@ -6,14 +6,14 @@ func ListRemoveIf(l *List, data_ref interface{}) {
 	}
 
 	if l.Head == nil {
-		l.Tail == nil
+		l.Tail = nil
 		return
 	}
 
 	current := l.Head
 	for current.Next != nil {
 		if current.Next.Data == data_ref {
-			current.Next = Current.Next.Next
+			Current.Next = Current.Next.Next
 		} else {
 			current = current.Next
 		}
