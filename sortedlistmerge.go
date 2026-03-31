@@ -15,5 +15,4 @@ func SortedListMerge(n1 *NodeI, n2 *NodeI) *NodeI {
 		n2.Next = SortedListMerge(n1, n2.Next)
 		return n2
 	}
-
 }
