@@ -12,7 +12,7 @@ func ListSort(l *NodeI) *NodeI {
 
 	swapped := true
 	for swapped {
-		swapped := false
+		swapped = false
 		current := l
 		for current.Next != nil {
 			if current.Data > current.Next.Data {
